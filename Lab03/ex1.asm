@@ -30,6 +30,17 @@
 #   - a = 1.2, b = 9.6, c = 1.0  => x1 = -7.8944 and x2 = -0.1056
 #   - a = 2.4, b = -3.2, c = 3.1 => There is no real solution
 #
+# Ý TƯỞNG XỬ LÝ (SOLUTION IDEA):
+# - Bước 1 (Nhập float): Đọc a, b, c bằng syscall 6 (lưu vào $f1, $f2, $f3).
+# - Bước 2 (Xử lý suy biến a == 0): Dùng c.eq.s với 0.0; nếu a == 0 thì giải bậc nhất
+#   bx + c = 0 (b = c = 0 -> vô số nghiệm; b = 0, c != 0 -> vô nghiệm; b != 0 -> x = -c/b).
+# - Bước 3 (Tính Delta & giải bậc 2): Tính Delta = b^2 - 4ac và ngưỡng tương đối
+#   tol = max(b^2, |4ac|) * 1e-6 (tránh sai với hệ số nhỏ):
+#   + |Delta| <= tol -> nghiệm kép x = -b / (2a).
+#   + Delta < 0      -> vô nghiệm thực.
+#   + Delta > tol    -> dùng sqrt.s tính x1, x2 và hoán vị sao cho x1 <= x2.
+# - Bước 4 (Xuất kết quả): Khử -0.0 thành +0.0 bằng c.eq.s rồi in qua syscall 2.
+#
 # ==============================================================================
 # I. PHÂN TÍCH NGOẠI LỆ TOÀN DIỆN & CÁC TRƯỜNG HỢP BIÊN (EDGE CASES):
 # ==============================================================================

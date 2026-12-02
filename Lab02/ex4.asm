@@ -11,6 +11,15 @@
 #     + Nếu người dùng nhập 5  -> Đầu ra là: 120
 #     + Nếu người dùng nhập -2 -> Đầu ra là: A factorial for your number can not be found.
 #
+# Ý TƯỞNG XỬ LÝ (SOLUTION IDEA):
+# - Bước 1 (Nhập & kiểm tra hợp lệ): Đọc N (syscall 5); nếu N < 0 in đúng thông báo
+#   lỗi đề bài; nếu N > 12 chặn tràn số 32-bit (vì 12! <= INT_MAX < 13!).
+# - Bước 2 (Đệ quy factorial(n)):
+#   + Điều kiện dừng: n <= 1 trả về 1 (đúng cho cả 0! = 1 và 1! = 1).
+#   + Bước đệ quy: Cấp phát 8 byte trên Stack ($sp -= 8) lưu $ra và $a0, gọi đệ quy
+#     jal factorial(n - 1), khôi phục $a0/$ra từ Stack rồi tính n * (n - 1)!.
+# - Bước 3 (Xuất kết quả): In giá trị giai thừa N! ra terminal (syscall 1).
+#
 # ==============================================================================
 # I. PHÂN TÍCH NGOẠI LỆ TOÀN DIỆN & CÁC TRƯỜNG HỢP BIÊN (EDGE CASES):
 # ==============================================================================

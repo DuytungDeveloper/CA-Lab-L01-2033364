@@ -29,6 +29,17 @@
 #       Religion: <religion>
 # 6. Ghi toàn bộ kết quả đã định dạng ở trên vào tập tin formatted_result.txt.
 #
+# Ý TƯỞNG XỬ LÝ (SOLUTION IDEA):
+# - Bước 1 (Đọc file): Mở raw_input.txt (syscall 13, flag 0), đọc vào read_buffer
+#   (syscall 14), đóng file (syscall 16); bắt lỗi không mở được hoặc file rỗng.
+# - Bước 2 (Cấp phát động Heap): Gọi syscall 9 (sbrk) cấp phát đúng (bytes_read + 1)
+#   byte trên Heap và sao chép toàn bộ chuỗi từ read_buffer sang Heap.
+# - Bước 3 (Parse CSV 5 trường): Duyệt chuỗi trên Heap, dừng tại '\r'/'\n', thay ','
+#   bằng '\0' và lưu 5 con trỏ vào field_ptrs[0..4]; bắt lỗi nếu khác 5 trường, đồng
+#   thời cắt khoảng trắng thừa ở 2 đầu của cả 5 trường.
+# - Bước 4 (Xuất & ghi file): Nối nhãn + dữ liệu vào output_buffer (có chống tràn),
+#   in ra terminal (syscall 4) và ghi ra formatted_result.txt (syscall 13/15/16).
+#
 # ==============================================================================
 # I. PHÂN TÍCH NGOẠI LỆ TOÀN DIỆN & CÁC TRƯỜNG HỢP BIÊN (EDGE CASES):
 # ==============================================================================

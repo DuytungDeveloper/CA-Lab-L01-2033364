@@ -13,6 +13,15 @@
 # - Phương pháp giải quyết: Sử dụng thuật toán Euclid dạng vòng lặp (Iterative Euclidean
 #   Algorithm) dưới dạng thủ tục lá (Leaf Procedure), tối ưu tốc độ và bộ nhớ.
 #
+# Ý TƯỞNG XỬ LÝ (SOLUTION IDEA):
+# - Bước 1 (Nhập & kiểm tra dương): Nhập a, b (syscall 5); nếu a <= 0 hoặc b <= 0
+#   (blez) thì báo lỗi và dừng an toàn.
+# - Bước 2 (Tính GCD): Gọi thủ tục lá gcd(a, b) dùng thuật toán Euclid:
+#   lặp while (b != 0): r = a % b; a = b; b = r; trả về a (không cần Stack).
+# - Bước 3 (Tính LCM & chống tràn): Tính LCM = (a / GCD) * b (chia trước khi nhân),
+#   dùng lệnh mult và kiểm tra HI != 0 hoặc LO < 0 để phát hiện tràn số 32-bit.
+# - Bước 4 (Xuất kết quả): In theo đúng định dạng "GCD=<g>, LCM=<l>".
+#
 # ==============================================================================
 # I. PHÂN TÍCH NGOẠI LỆ TOÀN DIỆN & CÁC TRƯỜNG HỢP BIÊN (EDGE CASES):
 # ==============================================================================

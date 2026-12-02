@@ -15,6 +15,15 @@
 #      - 32 -> 32 (đã chia hết cho 4 => giữ nguyên)
 # 4. In kết quả mảng sau khi xử lý ra màn hình terminal.
 #
+# Ý TƯỞNG XỬ LÝ (SOLUTION IDEA):
+# - Bước 1 (Nhập mảng): Cấp phát mảng 5 số nguyên (20 byte), dùng vòng lặp đọc
+#   5 số từ bàn phím (syscall 5) và lưu vào array[i] tại địa chỉ (base + i*4).
+# - Bước 2 (Làm tròn về bội của 4): Với từng phần tử x, tính r = x % 4 (rem).
+#   Nếu r < 0 (số âm) thì cộng 4 để chuẩn hóa r về [0, 3]:
+#     + r == 0: giữ nguyên; r == 1: x -= 1; r == 2: x -= 2 (ưu tiên tròn xuống);
+#     + r == 3: kiểm tra chặn tràn INT_MAX (2,147,483,647) rồi x += 1.
+# - Bước 3 (Xuất kết quả): Duyệt mảng và in 5 phần tử sau khi xử lý (syscall 1).
+#
 # ==============================================================================
 # I. PHÂN TÍCH NGOẠI LỆ TOÀN DIỆN & CÁC TRƯỜNG HỢP BIÊN (EDGE CASES):
 # ==============================================================================

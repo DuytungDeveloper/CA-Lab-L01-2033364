@@ -12,6 +12,15 @@
 #     Nếu mảng là: 1, 2, 7, -7, 3, 7, 4, 6, 8, 7
 #     Kết quả in ra: "Second largest value is 7, found in index 2, 5, 9."
 #
+# Ý TƯỞNG XỬ LÝ (SOLUTION IDEA):
+# - Duyệt mảng 10 số nguyên qua 3 lượt O(N) (không làm thay đổi thứ tự mảng gốc):
+#   + Lượt 1: Khởi tạo max1 = arr[0], duyệt i = 1..9 để tìm giá trị lớn nhất max1.
+#   + Lượt 2: Dùng cờ has_max2 = 0, chỉ xét các phần tử nhỏ hơn hẳn max1 (arr[i] < max1)
+#     để tìm max2 (xử lý chính xác cả mảng toàn số âm; nếu has_max2 == 0 tức cả 10 số
+#     bằng nhau thì báo lỗi không tồn tại max2).
+#   + Lượt 3: Duyệt i = 0..9, in tất cả chỉ số i có arr[i] == max2 (dùng biến đếm
+#     để chèn dấu phẩy ", " đúng chuẩn).
+#
 # ==============================================================================
 # I. PHÂN TÍCH NGOẠI LỆ TOÀN DIỆN & CÁC TRƯỜNG HỢP BIÊN (EDGE CASES):
 # ==============================================================================

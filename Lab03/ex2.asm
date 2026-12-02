@@ -36,6 +36,15 @@
 #     u = 1.0, v = 2.0, a = 3.0, b = 4.0, c = 5.0, d = 6.0, e = 7.0
 #   Kết quả xuất ra màn hình là: -0.0634
 #
+# Ý TƯỞNG XỬ LÝ (SOLUTION IDEA):
+# - Bước 1 (Nhập tham số): Đọc 7 số thực u, v, a, b, c, d, e (syscall 6 -> $f1..$f7).
+# - Bước 2 (Tính mẫu số & chống chia 0): Tính D = d^4 + e^3 (tối ưu lũy thừa d^2->d^4,
+#   e^2->e^3). Dùng ngưỡng tương đối |D| <= (d^4 + |e^3|) * 1e-6 để bắt lỗi chia 0
+#   mà không báo lỗi oan với mẫu số nhỏ khác 0.
+# - Bước 3 (Tính nguyên hàm P(x)): Gọi thủ tục con eval_antiderivative tính
+#   P(x) = (a/7)*x^7 + (b/6)*x^6 + (c/2)*x^2 cho hai cận u và v (x^2->x^4->x^5->x^6->x^7).
+# - Bước 4 (Kết quả): Tính (P(u) - P(v)) / D, khử -0.0 bằng c.eq.s và in (syscall 2).
+#
 # ==============================================================================
 # I. PHÂN TÍCH TOÁN HỌC & BẮT NGOẠI LỆ TOÀN DIỆN (EDGE CASES):
 # ==============================================================================
